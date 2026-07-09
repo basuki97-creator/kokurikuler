@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merancang Modul Ajar Kokurikuler Sekolah Dasar (P5)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="login-section" class="app-container auth-container">
+        <div class="login-card">
+            <h2>Masuk Aplikasi</h2>
+            <div class="role-selector">
+                <button type="button" class="role-btn active" id="btn-role-guru">Guru</button>
+                <button type="button" class="role-btn" id="btn-role-admin">Admin</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="app-container hidden">
+        <div class="admin-header">
+            <h3>Panel Administrasi</h3>
+            <button onclick="handleLogout()" class="btn-logout">Logout</button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-grid">
+                <section class="card input-section" style="border-top: none;">
+                    <h2>Registrasi Akun Guru</h2>
+                    <form id="register-guru-form">
+                        <div class="form-group">
+                            <label for="reg-username">Username Guru</label>
+                            <input type="text" id="reg-username" placeholder="Masukkan username baru" required>
+                        </div>
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label for="reg-password">Password Guru</label>
+                            <input type="password" id="reg-password" placeholder="Masukkan password baru" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Daftarkan Guru</button>
+                    </form>
+                </section>
+                <section class="card result-section" style="border-top: none;">
+                    <h2>Daftar Akun Guru</h2>
+                    <div id="guru-list-container">
+                        <table class="guru-list-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Password</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guru-table-body">
+                                <!-- Data guru akan muncul di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div id="guru-panel" class="app-container hidden">
+        <div class="logout-bar">
+            <button onclick="handleLogout()" class="btn-logout">Logout</button>
+        </div>
+        <header>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/Lambang_Kabupaten_Kampar.png" alt="Logo Kampar" class="kab-logo">
+            <h1>Merancang Modul Ajar Kokurikuler Sekolah Dasar</h1>
+            <p>Rancang Proyek Berdasarkan 8 Dimensi Profil Lulusan</p>
+        </header>
+
+        <div class="main-layout">
+            <section class="input-section card">
+                <h2>Input Data Pembelajaran</h2>
+                <form id="planner-form">
+                    <div class="form-grid">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="namaSekolah">Nama Sekolah</label>
+                            <input type="text" id="namaSekolah" placeholder="Contoh: UPT SDN Negeri 001 Pantairaja" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="namaGuru">Nama Guru</label>
+                            <input type="text" id="namaGuru" placeholder="Nama Lengkap & Gelar" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nip">NIP</label>
+                            <input type="text" id="nip" placeholder="Nomor Induk Pegawai" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kelas">Kelas</label>
+                            <select id="kelas" required>
+                                <option value="">Pilih Kelas</option>
+                                <option value="1">Kelas 1</option>
+                                <option value="2">Kelas 2</option>
+                                <option value="3">Kelas 3</option>
+                                <option value="4">Kelas 4</option>
+                                <option value="5">Kelas 5</option>
+                                <option value="6">Kelas 6</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fase">Fase</label>
+                            <select id="fase" required>
+                                <option value="">Pilih Fase</option>
+                                <option value="A">Fase A (Kelas 1-2)</option>
+                                <option value="B">Fase B (Kelas 3-4)</option>
+                                <option value="C">Fase C (Kelas 5-6)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester" required>
+                                <option value="">Pilih Semester</option>
+                                <option value="Semester 1">Semester 1</option>
+                                <option value="Semester 2">Semester 2</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tahunPelajaran">Tahun Pelajaran</label>
+                            <select id="tahunPelajaran" required>
+                                <option value="">Pilih Tahun</option>
+                                <option value="2026/2027">2026/2027</option>
+                                <option value="2027/2028">2027/2028</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tema">Tema Kokurikuler</label>
+                            <select id="tema" required>
+                                <option value="">Pilih Tema</option>
+                                <option value="Aku cinta Indonesia">Aku cinta Indonesia</option>
+                                <option value="Sekolahku ramah lingkungan">Sekolahku ramah lingkungan</option>
+                                <option value="Teman Sejati anti perundungan">Teman Sejati anti perundungan</option>
+                                <option value="Gerakan 7 Kebiasaan Anak Indonesia Hebat (7KAIH)">Gerakan 7 Kebiasaan Anak Indonesia Hebat (7KAIH)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="jp">Alokasi Waktu</label>
+                            <input type="number" id="jp" placeholder="Contoh: 126" min="1" required>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="sarana">Sarana dan Prasarana</label>
+                            <textarea id="sarana" placeholder="Contoh: Ruang kelas, LCD, Alat lukis, dll." required></textarea>
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="target">Target Peserta Didik</label>
+                            <input type="text" id="target" placeholder="Contoh: Peserta didik reguler (30 orang)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="namaKS">Nama Kepala Sekolah</label>
+                            <input type="text" id="namaKS" placeholder="Nama Lengkap & Gelar KS" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nipKS">NIP Kepala Sekolah</label>
+                            <input type="text" id="nipKS" placeholder="Nomor Induk Pegawai KS" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Buat Rencana Pembelajaran</button>
+                </form>
+            </section>
+
+            <section id="result-section" class="result-section card hidden">
+                <div class="result-header">
+                    <h2>Hasil Rancangan</h2>
+                    <div class="action-buttons">
+                        <button id="btn-cetak-pdf" onclick="window.print()" class="btn-secondary">Cetak PDF</button>
+                        <button id="btn-cetak-docx" onclick="downloadDoc()" class="btn-docx">Cetak DOCX</button>
+                    </div>
+                </div>
+                <div id="plan-output" class="plan-output">
+                    <p style="color: #a0aec0; text-align: center; padding: 40px;">Hasil rancangan akan muncul di sini setelah Anda menekan tombol "Buat".</p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Basuki, S.Kom - Pengawas TK/SD Kec. Perhentian Raja</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
